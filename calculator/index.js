@@ -12,7 +12,7 @@ function addProduct(name) {
     if(count <= 0) {
         productList.push({name:name, price:null});
     }
-    console.log(productList);
+    //console.log(productList);
     
     //
     renderProductSelect();
@@ -25,7 +25,7 @@ function addPrice(name, price) {
         }
     });
     renderProductSelectAndPrice();
-    console.log(productList);
+    //console.log(productList);
 }
 
 function getProductInfo(name) {
