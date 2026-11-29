@@ -48,7 +48,7 @@ function addToCart(name, unit) {
 
 function createNewTransaction() {
     transaction = [];
-    renderProductSelectAndPrice();
+    //renderProductSelectAndPrice();
     document.getElementById('receipt-table-list').innerHTML = '';
 }
 
@@ -147,6 +147,11 @@ document.addEventListener('DOMContentLoaded', () => {
         let unit = document.getElementById('product-unit');
         addToCart(name.value, unit.value);
         unit.value = '';
+    });
+
+    // new-transaction
+    document.getElementById('new-transaction').addEventListener('click', () => {
+        createNewTransaction();
     });
 
     // pay
