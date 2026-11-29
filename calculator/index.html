@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="index.js" defer></script>
+</head>
+<body>
+    <div class="container">
+        <div class="admin block">
+            <div class="title">Admin</div>
+            <div class="content">
+                <h3>Add a new product:</h3>
+                <div class="admin-item">
+                    <input type="text" id="product-name">
+                    <button id="add-product">Add Product</button>
+                </div>
+                <h3>Select a product then add the price per unit</h3>
+                <div class="admin-item">
+                    <select id="product-select" class="select-input"></select>
+                    <input type="number" id="product-price">
+                    <button id="add-price">Add Price</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="checkout block">
+            <div class="title">Checkout</div>
+            <div class="content">
+                <button id="new-transaction" class="new-transaction">New Transaction</button>
+
+                <h3>Select a product then type the number of units</h3>
+                <div class="admin-item">
+                    <select id="checkout-product-select" class="select-input"></select>
+                    Unit: <input type="number" id="product-unit">
+                    <button id="add-to-cart">Add to Cart</button>
+                </div>
+                <div class="number-button" id="number-button">
+                    
+                </div>
+
+                <div class="admin-item">
+                    <button id="pay" class="pay">Pay</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="receipt block">
+            <div class="title">Receipt</div>
+            <div class="receipt-table">
+                <table id="receipt-table-list" class="receipt-table-list"></table>
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>
