@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game</title>
+    <link rel="stylesheet" href="css/game.css">
+    <script>
+        const $ = (selector) => document.querySelector(selector);
+    </script>
+    <script src="js/hall.js"></script>
+    <script src="js/game.js" defer></script>
+</head>
+
+<body>
+    <h1>Gomoku</h1>
+    <div class="game-layout">
+        <!-- 左侧操作栏 -->
+        <aside class="control-panel" aria-label="对局操作面板">
+            <div class="panel-section">
+                <div class="panel-title">Status</div>
+                <div class="status-box">
+                    <div class="status-row">
+                        <span class="status-label">Room</span>
+                        <span id="statusRoom" class="status-value">---</span>
+                    </div>
+                    <div class="status-row">
+                        <span class="status-label">Role</span>
+                        <span id="statusRole" class="status-value">---</span>
+                    </div>
+                    <div class="status-row">
+                        <span class="status-label">Turn</span>
+                        <span id="statusTurn" class="status-value">---</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel-section">
+                <label for="roomIdInput" class="panel-title">Room ID</label>
+                <input id="roomIdInput" class="room-input" type="text" value="1001" placeholder="e.g., room_0001">
+            </div>
+
+
+        </aside>
+
+        <div class="board-outer">
+            <div id="board" class="chessboard"></div>
+        </div>
+
+        <!-- 右侧房间列表面板 -->
+        <aside class="room-list-panel" aria-label="房间列表">
+            <!-- 可扩展按钮组：后续新增按钮只需加 .btn 和 data-action -->
+            <div id="actionList" class="panel-section">
+                <div class="panel-title">Room & Game Actions</div>
+                <div class="action-list">
+                    <button type="button" class="btn btn-primary" id="btn_create_modal">Create Room</button>
+                    <button type="button" class="btn btn-warning" id="leave_room">Leave Room</button>
+                    <!-- <button type="button" class="btn btn-secondary" id="btn_join_modal">Join Room</button>
+                    <button type="button" class="btn btn-ghost" id="btn_spectate_modal">Spectate Room</button>
+                    
+                    后续扩展示例：
+                    <button type="button" class="btn btn-ghost" data-action="restart_game" disabled>再来一局</button>
+                    <button type="button" class="btn btn-ghost" data-action="surrender_game" disabled>认输</button>
+                    -->
+                </div>
+            </div>
+            <div class="panel-title">Available Rooms</div>
+            <div class="room-cards-container" id="roomContainer">
+                <!-- 动态生成或静态示例房间卡片 -->
+
+            </div>
+        </aside>
+    </div>
+    <!-- 操作弹层 (Modal) -->
+    <div class="modal-overlay" id="roomModal" aria-hidden="true">
+        <div class="modal-content">
+            <div class="modal-title" id="modalTitle">Enter Room ID</div>
+            <input type="text" class="room-input" id="modalRoomInput" placeholder="e.g., 1001">
+            <div class="modal-actions">
+                <button type="button" class="btn btn-primary" id="modalConfirmBtn">Confirm</button>
+                <button type="button" class="btn btn-ghost" id="modalCancelBtn">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 通用提示/确认框 (Custom Alert & Confirm Modal) -->
+    <div class="modal-overlay" id="alertModal" aria-hidden="true">
+        <div class="modal-content alert-modal-content">
+            <div class="modal-title" id="alertModalTitle">Notice</div>
+            <div class="alert-modal-message" id="alertModalMessage"></div>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-primary" id="alertModalOkBtn">OK</button>
+                <button type="button" class="btn btn-ghost" id="alertModalCancelBtn"
+                    style="display: none;">Cancel</button>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
