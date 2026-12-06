@@ -197,7 +197,7 @@ const Gomoku = {
     handleColumnClick(e) {
 
         if (this.gameData.room_id === null) {
-            window.showAlert('Please join a room first!');
+            window.showAlert('Please create or join a room!');
             return;
         }
         // check status
