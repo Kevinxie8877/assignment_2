@@ -23,7 +23,6 @@ h1 {
   color: #ecf0f1;
 }
 
-/* 主舞台：左侧操作栏 + 中间棋盘 + 右侧房间列表 */
 .game-layout {
   display: flex;
   align-items: flex-start;
@@ -32,7 +31,6 @@ h1 {
   justify-content: center;
 }
 
-/* 左侧操作面板 & 右侧房间面板统一基类样式 */
 .control-panel,
 .room-list-panel {
   width: 220px;
@@ -46,7 +44,6 @@ h1 {
   gap: 16px;
 }
 
-/* 右侧房间列表特定样式 */
 .room-list-panel {
   max-height: 620px;
 }
@@ -148,7 +145,6 @@ h1 {
   border-color: #3498db;
 }
 
-/* 按钮基础及变体样式 */
 .action-list {
   display: flex;
   flex-direction: column;
@@ -200,7 +196,6 @@ h1 {
   color: #ecf0f1;
 }
 
-/* 棋盘样式 */
 .board-outer {
   position: relative;
   padding: 15px;
@@ -273,6 +268,18 @@ h1 {
   background: radial-gradient(circle at 30% 30%, #fff, #ccc 80%);
 }
 
+.is-last-move::after {
+  content: '';
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #ff4757; /* 醒目红点，也可按需改颜色 */
+  box-shadow: 0 0 6px rgba(255, 71, 87, 0.9);
+  pointer-events: none;
+  z-index: 2;
+}
+
 .star-point {
   position: absolute;
   width: 6px;
@@ -283,7 +290,6 @@ h1 {
   z-index: 1;
 }
 
-/* 弹层 (Modal) 样式 */
 .modal-overlay {
   position: fixed;
   top: 0;
@@ -328,7 +334,6 @@ h1 {
   gap: 10px;
 }
 
-/* 提示框专用样式微调 */
 .alert-modal-content {
   width: 320px;
   text-align: center;

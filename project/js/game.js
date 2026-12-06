@@ -11,6 +11,7 @@ const Gomoku = {
         currentTurn: 'black', // current turn: 'black' or 'white'
         myRole: null, // 'black' | 'white' | 'spectator'
         myRoleID: null, // 0 | 1 | null
+        currentLastMoveEl: null,
     },
 
     init() {
@@ -38,7 +39,7 @@ const Gomoku = {
                     this.gameData.myRoleID = msg.data.roleID;
                     this.gameData.currentTurn = msg.data.turn;
                     this.createBoard();
-                    if (msg.data.board) this.renderFullBoard(msg.data.board); // 进房/重连时全量同步
+                    if (msg.data.board) this.renderFullBoard(msg.data.board); // reset the board
                     this.setRoomState(msg.data);
                     // owner
                     if (msg.data.owner) {
@@ -53,12 +54,12 @@ const Gomoku = {
                     break;
                 case 'member_joined':
                     if (msg.data.board) {
-                        this.renderFullBoard(msg.data.board); // 进房/重连时全量同步
+                        this.renderFullBoard(msg.data.board); // init the board
                     }
                     break;
 
                 case 'moved':
-                    // 收到服务端确认后再在棋盘上绘制该点
+                    // move
                     this.movePieceOnUI(msg);
                     break;
                 case 'member_left':
@@ -70,7 +71,7 @@ const Gomoku = {
                     this.setRoomState(msg.data);
                     break;
                 case 'room_list':
-                    this.renderRoomList(msg.rooms);
+                    this.renderRoomList(msg.rooms); // update the room list
                     break;
                 case 'error':
                     showAlert(msg.data.message);
@@ -145,30 +146,28 @@ const Gomoku = {
         // clear previous board and preview
         boardEl.innerHTML = '';
 
-        // 1. 渲染 5 个标准星位 (天元及四个角位)
         const stars = [
             { row: 3, col: 3 }, { row: 3, col: 11 },
-            { row: 7, col: 7 },  // 天元
+            { row: 7, col: 7 },
             { row: 11, col: 3 }, { row: 11, col: 11 }
         ];
         stars.forEach(s => {
+            const self = this;
             const star = document.createElement('div');
             star.className = 'star-point';
-            star.style.left = `${s.col * this.CONFIG.cell_size}px`;
-            star.style.top = `${s.row * this.CONFIG.cell_size}px`;
+            star.style.left = `${s.col * self.CONFIG.cell_size}px`;
+            star.style.top = `${s.row * self.CONFIG.cell_size}px`;
             boardEl.appendChild(star);
         });
 
         //init pointMap
         this.gameData.pointMap.clear();
 
-        // 2. 生成 15x15 交叉点点击热区
+        // render the board
         for (let r = 0; r < this.CONFIG.grid_size; r++) {
             for (let c = 0; c < this.CONFIG.grid_size; c++) {
                 const point = document.createElement('div');
                 point.className = 'intersection';
-
-                // 定位在 (c * 40px, r * 40px) 的交叉点上
                 point.style.left = `${c * this.CONFIG.cell_size}px`;
                 point.style.top = `${r * this.CONFIG.cell_size}px`;
 
@@ -178,11 +177,10 @@ const Gomoku = {
                 if (!this.gameData.board[r]) {
                     this.gameData.board[r] = [];
                 }
-                this.gameData.board[r][c] = null; // 初始化棋盘数据
+                this.gameData.board[r][c] = null;
 
                 point.addEventListener('click', (e) => this.handleColumnClick(e));
                 boardEl.appendChild(point);
-                // 建立坐标索引
                 this.gameData.pointMap.set(this.getPointKey(r, c), point);
             }
         }
@@ -224,7 +222,6 @@ const Gomoku = {
         }
         const point = e.currentTarget;
 
-        // 如果当前交叉点已经有子，则禁止再下
         if (point.classList.contains('has-piece')) return;
 
         // send move request to server
@@ -258,20 +255,27 @@ const Gomoku = {
         const { row, col, roleID, currentRole, winner } = msg.data;
         const point = this.getPoint(row, col);
         if (!point) return;
-        // 创建棋子节点
+
+        // remove the last point style
+        if (this.gameData.currentLastMoveEl) {
+            this.gameData.currentLastMoveEl.classList.remove('is-last-move');
+            this.gameData.currentLastMoveEl = null;
+        }
+        // create piece node
         const piece = document.createElement('div');
         piece.className = `piece ${currentRole}`;
         point.appendChild(piece);
-        point.classList.add('has-piece');
+        point.classList.add('has-piece','is-last-move');
+        this.gameData.currentLastMoveEl = point;
 
         this.gameData.board[row][col] = roleID;
         this.gameData.currentTurn = msg.data.turn;
-        // 检查是否获胜
+        // check win
         if (winner) {
-            this.setGameStatus('FINISHED'); // 游戏结束
+            this.setGameStatus('FINISHED');
             let smsg = winner === this.gameData.myRole ? `You (${winner}) win!` : `Player ${winner} wins!`;
             console.log(this.gameData.myRole);
-            if(this.gameData.myRole === 'spectator') {
+            if (this.gameData.myRole === 'spectator') {
                 showAlert(smsg);
                 setTimeout(this.createBoard, 3000);
             } else {
@@ -287,25 +291,25 @@ const Gomoku = {
         let roomList = '';
         let roomContainer = $('#roomContainer');
         roomContainer.innerHTML = '';
-        for(let i=0; i<rooms.length; i++) {
+        for (let i = 0; i < rooms.length; i++) {
             let room = rooms[i];
             // show join
             let join = true;
             let btn_text = 'Join';
-            if(room.roomId == this.gameData.room_id) {
+            if (room.roomId == this.gameData.room_id) {
                 join = false;
-            } else if(room.playerCount >= 2) {
+            } else if (room.playerCount >= 2) {
                 join = false;
                 btn_text = 'Full';
             }
-            
+
             roomList += `<div class="room-card" data-room-id="${room.roomId}">
                             <div class="room-info">
                                 <span class="room-name">Room #${room.roomId}</span>
                                 <span class="room-status">${room.playerCount}/${room.maxPlayers} Players</span>
                             </div>
                             <div class="room-card-actions">
-                                <button type="button" class="btn btn-secondary btn-sm action-join-direct" ${join==false?'disabled':''}>${btn_text}</button>
+                                <button type="button" class="btn btn-secondary btn-sm action-join-direct" ${join == false ? 'disabled' : ''}>${btn_text}</button>
                                 <button type="button" class="btn btn-ghost btn-sm action-spectate-direct">Spectate</button>
                             </div>
                         </div>`;
@@ -316,12 +320,9 @@ const Gomoku = {
     setRoomState(data) {
         if (data.roomId) $('#statusRoom').innerHTML = data.roomId;
         if (data.role) $('#statusRole').innerHTML = data.role;
-        if (data.turn) $('#statusTurn').innerHTML = data.turn;
     },
 
     createRoom(roomId) {
-        console.log('触发创建房间', roomId);
-        // TODO: ws.send(JSON.stringify({ type: 'create_room', roomId: roomId }))
         this.sendMessage('create_room', { roomId: roomId });
     },
 
@@ -330,38 +331,29 @@ const Gomoku = {
             showAlert('Please enter the room code');
             return;
         }
-        if(this.gameData.room_id) {
-            showAlert(`Your already in the room #${this.gameData.room_id}`);
+        if (this.gameData.room_id) {
+            showAlert(`You are already in a room #${this.gameData.room_id}`);
             return;
         }
         console.log('enter a room', targetId);
-        // TODO: ws.send(JSON.stringify({ type: 'join_room', roomId: targetId }))
-        //setRoomState(targetId, '白棋');
         this.sendMessage('join_room', { roomId: targetId });
 
     },
 
     spectateRoom(targetId) {
-        if (!targetId) {
-            showAlert('请先输入要观战的房间号');
-            return;
-        }
-        console.log('触发观战房间', targetId);
-        // TODO: ws.send(JSON.stringify({ type: 'join_room', roomId: targetId, asSpectator: true }))
-        //setRoomState(targetId, '观战者');
         this.sendMessage('join_room', { roomId: targetId, asSpectator: true });
     },
 
     leaveRoom() {
         const self = this;
-        if(this.gameData.room_id && (this.gameData.myRole == 'black' || this.gameData.myRole == 'white') && this.gameData.playerStatus == 'PLAYING') {
-            showAlert('You are currently in a game; are you sure you want to leave?', function() {
+        if (this.gameData.room_id && (this.gameData.myRole == 'black' || this.gameData.myRole == 'white') && this.gameData.playerStatus == 'PLAYING') {
+            showAlert('You are currently in a game; are you sure you want to leave?', function () {
                 self.sendMessage('leave_room', {});
-                console.log('触发离开房间', self.gameData.room_id);
+                console.log('leave a room', self.gameData.room_id);
             });
         } else {
             self.sendMessage('leave_room', {});
-            console.log('触发离开房间', self.gameData.room_id);
+            console.log('leave a room', self.gameData.room_id);
         }
     }
 }

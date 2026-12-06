@@ -4,9 +4,9 @@ const BOARD_SIZE = 15;
 
 export class RoomManager {
     constructor() {
-        // roomId -> room 对象
+        // roomId -> room
         this.rooms = new Map();
-        // clientId -> roomId（快速定位玩家/观战者所在房间）
+        // clientId -> roomId
         this.clientRoomMap = new Map();
         this.roomSeq = 1;
     }
@@ -24,16 +24,16 @@ export class RoomManager {
     }
 
     /**
-     * 创建新房间并将创建者设为黑棋（房主）
+     * create a room
      */
     createRoom(client, customRoomId = null) {
         this.leaveCurrentRoom(client);
 
         const roomId = customRoomId || this.generateRoomId();
         if (this.rooms.has(roomId)) {
-            return { ok: false, message: `房间 ${roomId} 已存在` };
+            return { ok: false, message: `The room #${roomId} alreay exist` };
         }
-        console.log(`创建新房间 ${roomId}，房主: ${client.id}`);
+        console.log(`create a new room #${roomId}，userID: ${client.id}`);
         const room = {
             roomId,
             status: 'WAITING', // 'WAITING' | 'PLAYING' | 'FINISHED'
@@ -71,14 +71,12 @@ export class RoomManager {
     }
 
     /**
-     * 加入已有房间：
-     * - 若指定 asSpectator 或黑白席位已满，则作为观战者加入
-     * - 否则优先分配空缺的黑白方；凑齐两人后自动进入 PLAYING
+     * join a room
      */
     joinRoom(client, roomId, { asSpectator = false } = {}) {
         const room = this.rooms.get(roomId);
         if (!room) {
-            return { ok: false, message: `房间 ${roomId} 不存在` };
+            return { ok: false, message: `The room #${roomId} does not exist` };
         }
 
         if (client.roomId === roomId) {
@@ -105,7 +103,7 @@ export class RoomManager {
             }
         }
 
-        // 席位已满、对局已开始或主动观战 -> 加入观战列表
+        // as a spectator to join
         if (!assignedRole) {
             assignedRole = 'spectator';
             room.spectators.set(client.id, {
@@ -120,7 +118,7 @@ export class RoomManager {
         client.role = assignedRole;
         client.roleID = assignedRole === 'black' ? 0 : (assignedRole === 'white' ? 1 : null);
 
-        // 黑白双方齐备时自动开始对局
+        // started
         let gameStarted = false;
         if (room.players.black && room.players.white && room.status === 'WAITING') {
             room.status = 'PLAYING';
@@ -138,11 +136,11 @@ export class RoomManager {
     }
 
     /**
-     * 离开当前所在房间（主动切房或断开连接时调用）
+     * leave the room
      */
     leaveCurrentRoom(client) {
         const roomId = client.roomId || this.clientRoomMap.get(client.id);
-        if (!roomId) return { ok: false, message: `房间 ${roomId} 不存在` };;
+        if (!roomId) return { ok: false, message: `The room #${roomId} does not exist` };;
 
         const room = this.rooms.get(roomId);
         this.clientRoomMap.delete(client.id);
@@ -150,7 +148,7 @@ export class RoomManager {
         const prevRole = client.role;
         client.role = null;
 
-        if (!room) return { ok: false, message: `房间 ${roomId} 不存在` };
+        if (!room) return { ok: false, message: `The room #${roomId} does not exist` };
 
         let opponentLeft = false;
         let roomClosed = false;
@@ -165,7 +163,6 @@ export class RoomManager {
             room.spectators.delete(client.id);
         }
 
-        // 若对局进行中或已结束，某一方离开则终止对局并清理房间
         const hasAnyPlayer = Boolean(room.players.black || room.players.white);
         if (!hasAnyPlayer || (opponentLeft && room.status === 'PLAYING')) {
             this.destroyRoom(roomId);
@@ -185,7 +182,7 @@ export class RoomManager {
             this.broadcast(room, {
                 type: 'member_left',
                 data: res
-            });
+            }, client.id);
         }
 
         return res;
@@ -217,9 +214,8 @@ export class RoomManager {
             });
         }
 
-        // 可选：按创建时间倒序（最新创建的房间排在前面）
         list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-        console.log(list);
+        //console.log(list);
         return list;
     }
 
@@ -237,12 +233,15 @@ export class RoomManager {
     }
 
     /**
-     * 断线清理入口，与 leaveCurrentRoom 保持一致，便于语义区分
+     * disconnect
      */
     handleDisconnect(client) {
         return this.leaveCurrentRoom(client);
     }
 
+    /**
+     * clear the room
+     */
     destroyRoom(roomId) {
         const room = this.rooms.get(roomId);
         if (!room) return;
@@ -262,7 +261,7 @@ export class RoomManager {
     }
 
     /**
-     * 向房间内所有玩家与观战者广播 JSON 消息
+     * broadcast the message to everyone who is in the room
      */
     broadcast(room, payload, excludeClientId = null) {
         if (!room) return;
@@ -283,7 +282,7 @@ export class RoomManager {
     }
 
     /**
-     * 构造进房/同步用的完整局面快照
+     * Build a snapshot of the room
      */
     buildSnapshot(room, role) {
         return {

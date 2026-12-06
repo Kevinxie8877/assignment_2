@@ -40,11 +40,11 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /**
-   * 通用提示 / 确认框
-   * @param {string} message - 提示内容
-   * @param {Function|string} [onConfirmOrTitle] - 传函数为确认回调；传字符串为标题
-   * @param {Function|string} [onCancelOrTitle] - 传函数为取消回调；传字符串为标题
-   * @param {string} [title] - 自定义标题
+   * alert
+   * @param {string} message
+   * @param {Function|string} [onConfirmOrTitle] - enter call
+   * @param {Function|string} [onCancelOrTitle] - cancel call
+   * @param {string} [title] - title
    */
   function showAlert(message, onConfirmOrTitle, onCancelOrTitle, title) {
     const {
@@ -101,7 +101,6 @@ document.addEventListener('DOMContentLoaded', () => {
   window.showAlert = showAlert;
   window.closeAlert = closeAlert;
 
-  // 在 document 上做事件委托，避免重复绑定且兼容动态/跨类调用
   document.addEventListener('click', (e) => {
     const { alertModal } = getAlertElements();
     if (!alertModal || !alertModal.classList.contains('active')) return;
@@ -131,7 +130,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // 显示房间操作弹窗
   function openModal(actionType, titleText) {
     currentAction = actionType;
     modalTitle.textContent = titleText;
@@ -140,18 +138,15 @@ document.addEventListener('DOMContentLoaded', () => {
     modalInput.focus();
   }
 
-  // 关闭房间操作弹窗
   function closeModal() {
     modal.classList.remove('active');
     currentAction = null;
   }
 
-  // 1. 左侧按钮绑定弹窗逻辑
   $('#btn_create_modal')?.addEventListener('click', () => {
     openModal('create', 'Create Room - Enter Room ID');
   });
 
-  // 2. 弹窗确认按钮逻辑
   modalConfirmBtn?.addEventListener('click', () => {
     const roomId = modalInput.value.trim();
     if (!roomId) {
@@ -171,13 +166,12 @@ document.addEventListener('DOMContentLoaded', () => {
     closeModal();
   });
 
-  // 3. 弹窗取消与背景点击关闭
+  // 3. cancel the window
   modalCancelBtn?.addEventListener('click', closeModal);
   modal?.addEventListener('click', (e) => {
     if (e.target === modal) closeModal();
   });
 
-  // 4. 右侧房间列表点击按钮直接加入/观战
   const roomContainer = document.getElementById('roomContainer');
   roomContainer?.addEventListener('click', (e) => {
     const card = e.target.closest('.room-card');

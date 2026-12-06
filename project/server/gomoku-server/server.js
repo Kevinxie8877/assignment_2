@@ -4,7 +4,7 @@ import { Gomoku } from './src/gomoku.js';
 
 const PORT = process.env.PORT || 8080;
 
-// 创建 WebSocket 服务端并监听端口
+// create a WebSocket server and listening
 const wss = new WebSocketServer({ port: PORT });
 const rooms = new RoomManager();
 const gomoku = new Gomoku();
@@ -24,7 +24,7 @@ wss.on('connection', (ws, req) => {
     };
     clients.set(ws, clientInfo);
 
-    console.log(`[连接建立] ${clientId} (${req.socket.remoteAddress || 'unknown'})`);
+    console.log(`[Create a new connection] ${clientId} (${req.socket.remoteAddress || 'unknown'})`);
 
     ws.on('message', (rawData) => {
         let msg;
@@ -51,7 +51,7 @@ wss.on('connection', (ws, req) => {
             }
             sendJson(ws, 'joined', { owner: false, roleID: res.roleID, ...res.snapshot });
 
-            // 通知房间其他人有新成员加入；若凑齐两人则广播开局
+            // message 
             rooms.broadcast(res.room, {
                 type: 'member_joined',
                 data: {
@@ -92,7 +92,7 @@ wss.on('connection', (ws, req) => {
             if (!res.ok) {
                 return sendJson(ws, 'error', { type: 'error', message: res.message });
             }
-            sendJson(ws, 'left', { roomId: res.room.roomId, prevRole: res.prevRole });
+            //sendJson(ws, 'left', { roomId: res.room.roomId, prevRole: res.prevRole });
             rooms.broadcastRoomList(wss);
         } else if (msg.type === 'reset_game') {
             const room = rooms.getRoom(clientInfo.roomId);
@@ -113,14 +113,14 @@ wss.on('connection', (ws, req) => {
     });
 
     ws.on('close', (code, reason) => {
-        console.log(`[连接断开] ${clientId}, code=${code}, reason=${reason.toString() || '无'}`);
+        console.log(`[disconnect] ${clientId}, code=${code}, reason=${reason.toString() || 'Nothing'}`);
         rooms.leaveCurrentRoom(clientInfo);
         handleDisconnect(ws, clientInfo);
         rooms.broadcastRoomList(wss);
     });
 
     ws.on('error', (err) => {
-        console.error(`[连接异常] ${clientId}:`, err.message);
+        console.error(`[Error] ${clientId}:`, err.message);
     });
 
     rooms.broadcastRoomList(wss);
@@ -136,7 +136,7 @@ const heartbeatTimer = setInterval(() => {
         if (!info) return;
 
         if (info.isAlive === false) {
-            console.log(`[心跳超时断开] ${info.id}`);
+            console.log(`[heartbeat] ${info.id}`);
             return clientWs.terminate();
         }
 
@@ -155,4 +155,4 @@ function sendJson(ws, type, payload) {
     }
 }
 
-console.log(`五子棋 WebSocket 服务端已启动: ws://0.0.0.0:${PORT}`);
+console.log(`The WebSocket server has already started: ws://0.0.0.0:${PORT}`);

@@ -89,11 +89,4 @@ export class Gomoku {
             turn: 'black',
         };
     }
-
-    returnJsonMessage(type, data, code = 0) {
-        return {
-            type: type,
-            data: {code, ...data}
-        };
-    }
 }
