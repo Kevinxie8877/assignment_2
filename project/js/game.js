@@ -63,7 +63,7 @@ const Gomoku = {
                     this.movePieceOnUI(msg);
                     break;
                 case 'member_left':
-                    showAlert(`Opponent ${msg.data.prevRole} left the room`);
+                    this.memberLeft(msg.data);
                     break;
                 case 'game_reset':
                     this.gameData.currentTurn = msg.data.turn;
@@ -344,16 +344,35 @@ const Gomoku = {
         this.sendMessage('join_room', { roomId: targetId, asSpectator: true });
     },
 
+    memberLeft(data) {
+        showAlert(`Opponent ${data.prevRole} left the room`);
+        this.gameData.room_id = null;
+        this.gameData.myRole = null;
+        this.gameData.myRoleID = null;
+        this.gameData.playerStatus = null;
+        this.createBoard();
+    },
+
     leaveRoom() {
         const self = this;
         if (this.gameData.room_id && (this.gameData.myRole == 'black' || this.gameData.myRole == 'white') && this.gameData.playerStatus == 'PLAYING') {
             showAlert('You are currently in a game; are you sure you want to leave?', function () {
                 self.sendMessage('leave_room', {});
                 console.log('leave a room', self.gameData.room_id);
+                self.gameData.room_id = null;
+                self.gameData.myRole = null;
+                self.gameData.myRoleID = null;
+                self.gameData.playerStatus = null;
+                self.createBoard();
             });
         } else {
             self.sendMessage('leave_room', {});
             console.log('leave a room', self.gameData.room_id);
+            self.gameData.room_id = null;
+            self.gameData.myRole = null;
+            self.gameData.myRoleID = null;
+            self.gameData.playerStatus = null;
+            self.createBoard();
         }
     }
 }
