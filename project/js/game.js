@@ -3,7 +3,7 @@ const Gomoku = {
     ws: null, // WebSocket connection
 
     gameData: {
-        playerStatus: null, // 'WAITING' | 'PLAYING' | 'FINISHED'
+        playerStatus: null, // 'WAITING' | 'PLAYING' | 'FINISHED' null
         currentPlayer: 0, // current player index
         room_id: null,
         board: [],
