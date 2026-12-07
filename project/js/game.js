@@ -142,7 +142,6 @@ const Gomoku = {
     // 2. initialize
     createBoard() {
         const boardEl = document.getElementById('board');
-
         // clear previous board and preview
         boardEl.innerHTML = '';
 
@@ -152,11 +151,10 @@ const Gomoku = {
             { row: 11, col: 3 }, { row: 11, col: 11 }
         ];
         stars.forEach(s => {
-            const self = this;
             const star = document.createElement('div');
             star.className = 'star-point';
-            star.style.left = `${s.col * self.CONFIG.cell_size}px`;
-            star.style.top = `${s.row * self.CONFIG.cell_size}px`;
+            star.style.left = `${s.col * this.CONFIG.cell_size}px`;
+            star.style.top = `${s.row * this.CONFIG.cell_size}px`;
             boardEl.appendChild(star);
         });
 
@@ -256,6 +254,7 @@ const Gomoku = {
         const point = this.getPoint(row, col);
         if (!point) return;
 
+        const self = this;
         // remove the last point style
         if (this.gameData.currentLastMoveEl) {
             this.gameData.currentLastMoveEl.classList.remove('is-last-move');
@@ -275,12 +274,15 @@ const Gomoku = {
             this.setGameStatus('FINISHED');
             let smsg = winner === this.gameData.myRole ? `You (${winner}) win!` : `Player ${winner} wins!`;
             console.log(this.gameData.myRole);
+            
             if (this.gameData.myRole === 'spectator') {
+                setTimeout(function() { self.createBoard() }, 3000);
                 showAlert(smsg);
-                setTimeout(this.createBoard, 3000);
             } else {
                 showAlert(`${smsg}, \n Do you want to play again?`, function () {
-                    Gomoku.resetGame();
+                    self.resetGame();
+                }, function() {
+                    self.leaveRoom(true);
                 });
             }
             return;
@@ -353,7 +355,7 @@ const Gomoku = {
         this.createBoard();
     },
 
-    leaveRoom() {
+    leaveRoom(reset) {
         const self = this;
         if (this.gameData.room_id && (this.gameData.myRole == 'black' || this.gameData.myRole == 'white') && this.gameData.playerStatus == 'PLAYING') {
             showAlert('You are currently in a game; are you sure you want to leave?', function () {
@@ -364,6 +366,10 @@ const Gomoku = {
                 self.gameData.myRoleID = null;
                 self.gameData.playerStatus = null;
                 self.createBoard();
+            }, function() {
+                if(reset) {
+                    self.createBoard();
+                }
             });
         } else {
             self.sendMessage('leave_room', {});
