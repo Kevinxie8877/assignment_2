@@ -264,7 +264,7 @@ const Gomoku = {
         const piece = document.createElement('div');
         piece.className = `piece ${currentRole}`;
         point.appendChild(piece);
-        point.classList.add('has-piece','is-last-move');
+        point.classList.add('has-piece', 'is-last-move');
         this.gameData.currentLastMoveEl = point;
 
         this.gameData.board[row][col] = roleID;
@@ -274,14 +274,14 @@ const Gomoku = {
             this.setGameStatus('FINISHED');
             let smsg = winner === this.gameData.myRole ? `You (${winner}) win!` : `Player ${winner} wins!`;
             console.log(this.gameData.myRole);
-            
+
             if (this.gameData.myRole === 'spectator') {
-                setTimeout(function() { self.createBoard() }, 3000);
+                setTimeout(function () { self.createBoard() }, 3000);
                 showAlert(smsg);
             } else {
                 showAlert(`${smsg}, \n Do you want to play again?`, function () {
                     self.resetGame();
-                }, function() {
+                }, function () {
                     self.leaveRoom(true);
                 });
             }
@@ -334,7 +334,7 @@ const Gomoku = {
             return;
         }
         if (this.gameData.room_id) {
-            showAlert(`You are already in a room #${this.gameData.room_id}`);
+            showAlert(`You are already in the room #${this.gameData.room_id}`);
             return;
         }
         console.log('enter a room', targetId);
@@ -358,16 +358,16 @@ const Gomoku = {
     leaveRoom(reset) {
         const self = this;
         if (this.gameData.room_id && (this.gameData.myRole == 'black' || this.gameData.myRole == 'white') && this.gameData.playerStatus == 'PLAYING') {
-            showAlert('You are currently in a game; are you sure you want to leave?', function () {
+            showAlert('You are currently in the game; are you sure you want to leave?', function () {
                 self.sendMessage('leave_room', {});
-                console.log('leave a room', self.gameData.room_id);
+                console.log('leave the room', self.gameData.room_id);
                 self.gameData.room_id = null;
                 self.gameData.myRole = null;
                 self.gameData.myRoleID = null;
                 self.gameData.playerStatus = null;
                 self.createBoard();
-            }, function() {
-                if(reset) {
+            }, function () {
+                if (reset) {
                     self.createBoard();
                 }
             });
