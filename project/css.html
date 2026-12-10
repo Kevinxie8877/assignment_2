@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="css/index.css" />
     <script src="js/index.js"></script>
-    <title>HTML Manual</title>
+    <title>CSS Manual</title>
 </head>
 
 <body>
@@ -24,8 +24,8 @@
         <!-- left side -->
         <aside class="sidebar" id="sidebar">
             <div class="sidebar-title">HTML elements</div>
-            <a href="#sec-a" class="sidebar-link active-link">HTML &lt;a&gt; Tag </a>
-            <a href="#sec-img" class="sidebar-link">HTML &lt;img&gt; Tag</a>
+            <a href="#sec-backgrounds" class="sidebar-link active-link">CSS Backgrounds</a>
+            <a href="#sec-border" class="sidebar-link">CSS Border Style</a>
             <a href="#sec-div" class="sidebar-link">HTML &lt;div&gt; Tag</a>
             <a href="#sec-button" class="sidebar-link">HTML &lt;button&gt; Tag</a>
             <a href="#sec-input" class="sidebar-link">HTML &lt;input&gt; Tag</a>
@@ -46,359 +46,140 @@
         <main class="content">
 
             <!-- Section 1: <a> -->
-            <section id="sec-a" class="doc-section">
-                <h2>HTML &lt;a&gt; Tag </h2>
-                <pre><p>The &lt;a&gt; tag defines a hyperlink, which is used to link from one page to another.
-The most important attribute of the <a> element is the href attribute, which indicates the link's destination.
-By default, links will appear as follows in all browsers:
-An unvisited link is underlined and blue
-A visited link is underlined and purple
-An active link is underlined and red</p></pre>
-
-                <div class="code-container">
-                    <div class="code-header">Example Code</div>
-                    <pre><code><span class="token-tag">&lt;a</span> <span class="token-attr">href</span>=<span class="token-string">"https://www.w3schools.com"</span> <span class="token-attr">target</span>=<span class="token-string">"_blank"</span><span class="token-tag">&gt;</span>W3Schools<span class="token-tag">&lt;/a&gt;</span></code></pre>
-                </div>
-            </section>
-
-            <!-- Section 2: <img>  -->
-            <section id="sec-img" class="doc-section">
-                <h2>HTML &lt;img&gt; Tag</h2>
-                <p>
-                <pre>The HTML &lt;img&gt; tag is used to embed an image in a web page.
-
-Images are not technically inserted into a web page; images are linked to web pages. The &lt;img&gt; tag
-creates a holding space for the referenced image.
-The &lt;img&gt; tag is empty, it contains attributes only, and does not have a closing tag.
-The &lt;img&gt; tag has two required attributes:
-    src - Specifies the path to the image
-    alt - Specifies an alternate text for the image</pre>
-                </p>
-
-                <div class="code-container">
-                    <div class="code-header">Example Code</div>
-                    <pre><code>&lt;img src="pic_trulli.jpg" alt="Italian Trulli"&gt; <br />&lt;img src="https://www.example.com/pic_trulli.jpg" alt="Italian Trulli"&gt;</code></pre>
-                </div>
-
-            </section>
-
-            <!-- Section 3: <div> -->
-            <section id="sec-div" class="doc-section">
-                <h2>HTML &lt;div&gt; Tag </h2>
-                <p>
+            <section id="sec-backgrounds" class="doc-section">
+                <h2>CSS Backgrounds</h2>
                 <pre>
-The &lt;div&gt; tag defines a division or a section in an HTML document.
-The &lt;div&gt; tag is used as a container for HTML elements - which is then styled with CSS or manipulated with JavaScript.
-The &lt;div&gt; tag is easily styled by using the class or id attribute.
-Any sort of content can be put inside the &lt;div&gt; tag! </pre>
-                </p>
+The CSS background properties are used to add background effects for elements.
+In these chapters, you will learn about the following CSS background properties:
 
-                <div class="code-container">
-                    <div class="code-header">Example Code</div>
-
-                    <pre>
-&lt;div class="myDiv"&gt;
-    &lt;h2>This is a heading in a div element&lt;/h2&gt;
-    &lt;p&gt;This is some text in a div element.&lt;/p&gt;
-&lt;/div&gt;
-</pre>
-                </div>
-
-            </section>
-
-            <!-- Section 4: <button> -->
-            <section id="sec-button" class="doc-section">
-                <h2>HTML &lt;button&gt; Tag </h2>
-                <p><pre>
-The &lt;button&gt; tag defines a clickable button.
-Inside a &lt;button&gt; element you can put text (and tags like &lt;i&gt;, &lt;b&gt;, &lt;strong&gt;, &lt;br&gt;, &lt;img&gt;, etc.). That is not possible with a button created with the &lt;input&gt; element!
-                </pre></p>
-
-                <div class="code-container">
-                    <div class="code-header">Example Code</div>
-                    <pre>&lt;button type="button"&gt;Click Me!&lt;/button&gt;</pre>
-                </div>
-
-            </section>
-
-            <!-- Section 5: <input>  -->
-            <section id="sec-input" class="doc-section">
-                <h2>HTML &lt;input&gt; Tag</h2>
-                <p><pre>
-The &lt;input&gt; tag specifies an input field where the user can enter data.
-The &lt;input&gt; element is the most important form element.
-The &lt;input&gt; element can be displayed in several ways, depending on the type attribute.
-                </pre></p>
-
-                <div class="code-container">
-                    <div class="code-header"> Example Code </div>
-                    <pre>
-&lt;form action="/action_page.php"&gt;
-  &lt;label for="fname"&gt;First name:&lt;/label&gt;
-  &lt;input type="text" id="fname" name="fname"&gt;&lt;br&gt;&lt;br&gt;
-  &lt;label for="lname"&gt;Last name:&lt;/label&gt;
-  &lt;input type="text" id="lname" name="lname"&gt;&lt;br&gt;&lt;br&gt;
-  &lt;input type="submit" value="Submit"&gt;
-&lt;/form&gt; </pre>
-                </div>
-
-            </section>
-
-            <!-- Section 6: <table> -->
-            <section id="sec-table" class="doc-section">
-                <h2>HTML &lt;table&gt; Tag</h2>
-                <p><pre>The &lt;table&gt; tag defines an HTML table.
-An HTML table consists of one &lt;table&gt; element and one or more &lt;tr&gt;, &lt;th&gt;, and &lt;td&gt; elements.
-The &lt;tr&gt; element defines a table row, the &lt;th&gt; element defines a table header, and the &lt;td&gt; element defines a table cell.
-An HTML table may also include &lt;caption&gt;, &lt;colgroup&gt;, &lt;thead&gt;, &lt;tfoot&gt;, and &lt;tbody&gt; elements.
-                </pre></p>
+    background-color
+    background-image
+    background-repeat
+    background-attachment
+    background-position
+    background (shorthand property)
+                </pre>
 
                 <div class="code-container">
                     <div class="code-header">Example Code</div>
                     <pre>
-&lt;table&gt;
-  &lt;tr&gt;
-    &lt;th&gt;Month&lt;/th&gt;
-    &lt;th&gt;Savings&lt;/th&gt;
-  &lt;/tr&gt;
-  &lt;tr&gt;
-    &lt;td&gt;January&lt;/td&gt;
-    &lt;td&gt;$100&lt;/td&gt;
-  &lt;/tr&gt;
-&lt;/table&gt;
+h1 {
+  background-color: green;
+}
+
+div {
+  background-color: lightblue;
+}
+
+p {
+  background-color: yellow;
+}
                     </pre>
                 </div>
             </section>
 
-            <!-- Section 7: <video> -->
-            <section id="sec-video" class="doc-section">
-                <h2>HTML &lt;video&gt; Tag</h2>
-                <p><pre>
-The &lt;video&gt; tag is used to embed video content in a document, such as a movie clip or other video streams.
-The &lt;video&gt; tag contains one or more &lt;source&gt; tags with different video sources. The browser will choose the first source it supports.
-The text between the &lt;video&gt; and &lt;/video&gt; tags will only be displayed in browsers that do not support the &lt;video&gt; element.
-There are three supported video formats in HTML: MP4, WebM, and OGG.
-                </pre></p>
+            <!-- Section 2: <Border> -->
+            <section id="sec-border" class="doc-section">
+                <h2>CSS Border Style</h2>
+                <pre>
+The border-style property specifies what kind of border to display.
+
+The following values are allowed:
+
+    dotted - Defines a dotted border
+    dashed - Defines a dashed border
+    solid - Defines a solid border
+    double - Defines a double border
+    groove - Defines a 3D grooved border. The effect depends on the border-color value
+    ridge - Defines a 3D ridged border. The effect depends on the border-color value
+    inset - Defines a 3D inset border. The effect depends on the border-color value
+    outset - Defines a 3D outset border. The effect depends on the border-color value
+    none - Defines no border
+    hidden - Defines a hidden border
+The border-style property can have from one to four values (for the top border, right border, bottom border, and the left border).
+                </pre>
 
                 <div class="code-container">
                     <div class="code-header">Example Code</div>
                     <pre>
-&lt;video width="320" height="240" controls&gt;
-  &lt;source src="movie.mp4" type="video/mp4"&gt;
-  &lt;source src="movie.ogg" type="video/ogg"&gt;
-  Your browser does not support the video tag.
-&lt;/video&gt;
+p.dotted {border-style: dotted;}
+p.dashed {border-style: dashed;}
+p.solid {border-style: solid;}
+p.double {border-style: double;}
+p.groove {border-style: groove;}
+p.ridge {border-style: ridge;}
+p.inset {border-style: inset;}
+p.outset {border-style: outset;}
+p.none {border-style: none;}
+p.hidden {border-style: hidden;}
+p.mix {border-style: dotted dashed solid double;} </pre>
+                </div>
+            </section>
+
+            <!-- Section 3: <tables> -->
+            <section id="sec-z-index" class="doc-section">
+                <h2>CSS z-index</h2>
+                <pre>
+The z-index property specifies the stack order of positioned elements.
+The stack order defines which element should be placed in front or behind other elements.
+When elements are positioned, they can overlap other elements.
+An element can have a positive or negative stack order (z-index)
+                </pre>
+
+                <div class="code-container">
+                    <div class="code-header">Example Code</div>
+                    <pre>
+img {
+    position: absolute;
+    left: 0px;
+    top: 0px;
+    z-index: -1;
+}
                     </pre>
                 </div>
             </section>
 
-            <!-- Section 8: <svg> -->
-            <section id="sec-svg" class="doc-section">
-                <h2>HTML &lt;svg&gt; Tag</h2>
-                <p><pre>
-The &lt;svg&gt; tag defines a container for SVG graphics.
-SVG has several methods for drawing paths, boxes, circles, text, and graphic images.
-To learn more about SVG, please read our SVG Tutorial.
-                </pre></p>
+            <!-- Section 4: <a> -->
+            <section id="sec-a" class="doc-section">
+                <h2>CSS Backgrounds</h2>
+                <pre></pre>
 
                 <div class="code-container">
                     <div class="code-header">Example Code</div>
-                    <p>Draw an SVG logo:</p>
-                    <pre>
-&lt;svg height="130" width="500"&gt;
-    &lt;defs&gt;
-        &lt;linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="0%"&gt;
-        &lt;stop offset="0%" style="stop-color:rgb(255,255,0);stop-opacity:1" /&gt;
-        &lt;stop offset="100%" style="stop-color:rgb(255,0,0);stop-opacity:1" /&gt;
-        &lt;/linearGradient&gt;
-    &lt;/defs&gt;
-
-    &lt;ellipse cx="100" cy="70" rx="85" ry="55" fill="url(#grad1)" /&gt;
-
-    &lt;text fill="#ffffff" font-size="45" font-family="Verdana" x="50" y="86"&gt;SVG&lt;/text&gt;
-&lt;/svg&gt;
-                    </pre>
+                    <pre></pre>
                 </div>
             </section>
 
-            <!-- Section 9: <map> -->
-            <section id="sec-map" class="doc-section">
-                <h2>HTML &lt;map&gt; Tag</h2>
-                <p><pre>
-The &lt;map&gt; tag is used to define an image map. An image map is an image with clickable areas.
-
-The required name attribute of the &lt;map&gt; element is associated with the &lt;img&gt;'s usemap attribute and creates a relationship between the image and the map.
-
-The &lt;map&gt; element contains a number of &lt;area&gt; elements, that defines the clickable areas in the image map.
-                </pre></p>
+            <!-- Section 5: <a> -->
+            <section id="sec-a" class="doc-section">
+                <h2>CSS Backgrounds</h2>
+                <pre></pre>
 
                 <div class="code-container">
                     <div class="code-header">Example Code</div>
-                    <pre>
-&lt;img src="workplace.jpg" alt="Workplace" usemap="#workmap" width="400" height="379"&gt;
-
-&lt;map name="workmap"&gt;
-  &lt;area shape="rect" coords="34,44,270,350" alt="Computer" href="computer.htm"&gt;
-  &lt;area shape="rect" coords="290,172,333,250" alt="Phone" href="phone.htm"&gt;
-  &lt;area shape="circle" coords="337,300,44" alt="Cup of coffee" href="coffee.htm"&gt;
-&lt;/map&gt;
-                    </pre>
+                    <pre></pre>
                 </div>
             </section>
 
-            <!-- Section 10: <iframe> -->
-            <section id="sec-iframe" class="doc-section">
-                <h2>HTML &lt;iframe&gt; Tag</h2>
-                <p><pre>
-The &lt;iframe&gt; tag specifies an inline frame.
-
-An inline frame is used to embed another document within the current HTML document.
-
-Tip: Use CSS to style the &lt;iframe&gt; (see example below). 
-
-Tip: It is a good practice to always include a title attribute for the &lt;iframe&gt;. This is used by screen readers to read out what the content of the &lt;iframe&gt; is.
-                </pre></p>
+            <!-- Section 6: <a> -->
+            <section id="sec-a" class="doc-section">
+                <h2>CSS Backgrounds</h2>
+                <pre></pre>
 
                 <div class="code-container">
                     <div class="code-header">Example Code</div>
-                    <pre>
-&lt;iframe src="https://www.w3schools.com" title="W3Schools Free Online Web Tutorials"&gt;&lt;/iframe&gt;
-                    </pre>
+                    <pre></pre>
                 </div>
             </section>
 
-            <!-- Section 11: <dialog> -->
-            <section id="sec-dialog" class="doc-section">
-                <h2>HTML &lt;dialog&gt; Tag</h2>
-                <p><pre>
-The HTML &lt;dialog&gt; tag creates a box that pops up on top of the page, like a message, a question, or a small form.
-
-The browser does most of the work for you. It keeps the dialog on top, can dim the page behind it, closes it when the user presses Esc, and moves keyboard focus into it.
-
-Dialogs are often used for:
-
-confirm boxes, like "Are you sure you want to delete this?"
-login or sign-up forms
-important messages the user must read
-                </pre></p>
+            <!-- Section 7: <a> -->
+            <section id="sec-a" class="doc-section">
+                <h2>CSS Backgrounds</h2>
+                <pre></pre>
 
                 <div class="code-container">
                     <div class="code-header">Example Code</div>
-                    <pre>
-&lt;button id="openBtn"&gt;Open dialog&lt;/button&gt;
-
-&lt;dialog id="myDialog"&gt;
-    &lt;p&gt;Hello! I am a dialog.&lt;/p&gt;
-    &lt;button id="closeBtn"&gt;Close&lt;/button&gt;
-&lt;/dialog&gt;
-
-&lt;script&gt;
-    const dialog = document.getElementById("myDialog");
-    document.getElementById("openBtn").addEventListener("click", () =&gt; {
-        dialog.showModal();
-    });
-    document.getElementById("closeBtn").addEventListener("click", () =&gt; {
-        dialog.close();
-    });
-&lt;/script&gt;
-                    </pre>
-                </div>
-            </section>
-
-            <!-- Section 12: <canvas> -->
-            <section id="sec-canvas" class="doc-section">
-                <h2>HTML &lt;canvas&gt; Tag</h2>
-                <p><pre>
-The &lt;canvas&gt; tag is used to draw graphics, on the fly, via scripting (usually JavaScript).
-
-The &lt;canvas&gt; tag is transparent, and is only a container for graphics, you must use a script to actually draw the graphics.
-
-Any text inside the &lt;canvas&gt; element will be displayed in browsers with JavaScript disabled and in browsers that do not support &lt;canvas&gt;.
-                </pre></p>
-
-                <div class="code-container">
-                    <div class="code-header">Example Code</div>
-                    <pre>
-&lt;canvas id="myCanvas"&gt;
-    Your browser does not support the canvas tag.
-&lt;/canvas&gt;
-
-&lt;script&gt;
-    let canvas = document.getElementById("myCanvas");
-    let ctx = canvas.getContext("2d");
-    ctx.fillStyle = "#FF0000";
-    ctx.fillRect(0, 0, 80, 80);
-&lt;/script&gt;
-                    </pre>
-                </div>
-            </section>
-
-            <!-- Section 13: <audio> -->
-            <section id="sec-audio" class="doc-section">
-                <h2>HTML &lt;audio&gt; Tag</h2>
-                <p><pre>
-The &lt;audio&gt; tag is used to embed sound content in a document, such as music or other audio streams.
-
-The &lt;audio&gt; tag contains one or more &lt;source&gt; tags with different audio sources. The browser will choose the first source it supports.
-
-The text between the &lt;audio&gt; and &lt;audio&gt; tags will only be displayed in browsers that do not support the &lt;audio&gt; element.
-
-There are three supported audio formats in HTML: MP3, WAV, and OGG
-                </pre></p>
-
-                <div class="code-container">
-                    <div class="code-header">Example Code</div>
-                    <pre>
-&lt;audio controls&gt;
-    &lt;source src="horse.ogg" type="audio/ogg"&gt;
-    &lt;source src="horse.mp3" type="audio/mpeg"&gt;
-    Your browser does not support the audio tag.
-&lt;/audio&gt;
-                    </pre>
-                </div>
-            </section>
-
-            <!-- Section 7: <datalist> -->
-            <section id="sec-datalist" class="doc-section">
-                <h2>HTML &lt;datalist&gt; Tag</h2>
-                <p><pre></pre></p>
-
-                <div class="code-container">
-                    <div class="code-header">Example Code</div>
-                    <pre>
-&lt;label for="browser"&gt;Choose your browser from the list:&lt;/label&gt;
-&lt;input list="browsers" name="browser" id="browser"&gt;
-
-&lt;datalist id="browsers"&gt;
-    &lt;option value="Edge"&gt;
-    &lt;option value="Firefox"&gt;
-    &lt;option value="Chrome"&gt;
-    &lt;option value="Opera"&gt;
-    &lt;option value="Safari"&gt;
-&lt;/datalist&gt;
-                    </pre>
-                </div>
-            </section>
-
-            <!-- Section 7: <video> -->
-            <section id="sec-details" class="doc-section">
-                <h2>HTML &lt;details&gt; Tag</h2>
-                <p><pre>
-The &lt;details&gt; tag specifies additional details that the user can open and close on demand.
-
-The &lt;details&gt; tag is often used to create an interactive widget that the user can open and close. By default, the widget is closed. When open, it expands, and displays the content within.
-
-Any sort of content can be put inside the &lt;details&gt; tag. 
-                </pre></p>
-
-                <div class="code-container">
-                    <div class="code-header">Example Code</div>
-                    <pre>
-&lt;details&gt;
-  &lt;summary&gt;Epcot Center&lt;/summary&gt;
-  &lt;p&gt;Epcot is a theme park at Walt Disney World Resort featuring exciting attractions, international pavilions, award-winning fireworks and seasonal special events.&lt;/p&gt;
-&lt;/details&gt;
-                    </pre>
+                    <pre></pre>
                 </div>
             </section>
 
